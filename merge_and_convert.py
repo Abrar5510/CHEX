@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ADAPTER_REPO = "Abrar55/contractual-hallucination-eliminator"
-BASE_MODEL   = "Qwen/Qwen3-9B"
+BASE_MODEL   = "Qwen/Qwen3.5-9B"
 MERGED_DIR   = Path("./merged-chex")
 GGUF_FILE    = Path("./chex-q4_k_m.gguf")
 LLAMA_CPP_DIR = Path("./llama.cpp")
