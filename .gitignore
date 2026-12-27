@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.venv/
+checkpoints/
+checkpoints_bank/
+data/raw/
+data/perturbed/
+data/final/
+data/bank_statement/raw/
+data/bank_statement/final/
+eval/results/
+merged-chex/
+llama.cpp/
+*.gguf
