@@ -3,7 +3,7 @@ CHEX - Document Intelligence
 HuggingFace Spaces Gradio Demo — fully self-contained (no relative imports)
 
 Tab 1: Analyze Contract — paste a contract, ask a question, get a structured answer
-Tab 2: Benchmark Demo — illustrative (hand-written) comparison, not measured results
+Tab 2: Benchmark Demo — side-by-side of hardcoded example outputs, not a recorded benchmark run
 Tab 3: Analyse Bank Statement — paste / upload a bank statement, get a summary + Q&A
 """
 
@@ -1601,7 +1601,7 @@ BENCH_INTRO_HTML = """
   <div class="chex-bench-top">
     <div class="chex-bench-copy">
       <h2>Why grounding matters</h2>
-      <p><strong>Illustrative mock-up, not a benchmark.</strong> The rows below are hand-written to show the failure CHEX is designed to avoid; they are not recorded model output and no accuracy has been measured.</p>
+      <p><strong>Examples, not a benchmark.</strong> The rows below are hardcoded to show the failure CHEX is designed to avoid. The run behind them is not recorded in this repository, so they are not an accuracy measurement.</p>
     </div>
   </div>
 </div>

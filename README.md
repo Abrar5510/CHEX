@@ -6,7 +6,7 @@ Built for the AMD Fine-Tuning Hackathon (Track 2), targeting MI300X / ROCm.
 
 **Status: hackathon prototype.** Data, training, evaluation and demo code are here; model weights and benchmark
 results are not. No accuracy numbers have been published. The demo's "Benchmark" tab and the base-model column in
-`eval/compare_baseline.py` are hand-written illustrations.
+`eval/compare_baseline.py` are hardcoded examples; the run that produced them is not recorded in this repository.
 
 ## Output format
 

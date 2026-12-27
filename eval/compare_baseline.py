@@ -107,7 +107,7 @@ def build_comparison_table(
     lines: list[str] = []
     lines.append("# CHEX: Base Model vs Fine-Tuned Comparison\n")
     lines.append(
-        "The Base Model column is hand-written for illustration, not recorded model output. "
+        "The Base Model column is hardcoded in this script; the run behind it is not recorded in the repository. "
         "Only the CHEX column comes from running a model.\n"
     )
     lines.append(
@@ -139,7 +139,7 @@ def build_comparison_table(
     # Summary stats
     hallucinations = sum(1 for ex in examples if ex["base_model"]["hallucinated"])
     total = len(examples)
-    lines.append(f"**Illustrative base-model hallucinations (hand-written, not measured): {hallucinations}/{total} ({100*hallucinations/total:.0f}%)**\n")
+    lines.append(f"**Base-model hallucinations in these hardcoded examples: {hallucinations}/{total} ({100*hallucinations/total:.0f}%)**\n")
 
     ft_hallucinations = sum(
         1
