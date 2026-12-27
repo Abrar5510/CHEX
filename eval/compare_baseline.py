@@ -107,8 +107,8 @@ def build_comparison_table(
     lines: list[str] = []
     lines.append("# CHEX: Base Model vs Fine-Tuned Comparison\n")
     lines.append(
-        "Rows marked **HALLUCINATION** show where the base model (untuned, zero-shot) "
-        "predicted GROUNDED when the answer is ABSENT.\n"
+        "The Base Model column is hand-written for illustration, not recorded model output. "
+        "Only the CHEX column comes from running a model.\n"
     )
     lines.append(
         "| # | Question | Base Model | Fine-tuned CHEX | Ground Truth |"
@@ -139,7 +139,7 @@ def build_comparison_table(
     # Summary stats
     hallucinations = sum(1 for ex in examples if ex["base_model"]["hallucinated"])
     total = len(examples)
-    lines.append(f"**Base model hallucination rate: {hallucinations}/{total} ({100*hallucinations/total:.0f}%)**\n")
+    lines.append(f"**Illustrative base-model hallucinations (hand-written, not measured): {hallucinations}/{total} ({100*hallucinations/total:.0f}%)**\n")
 
     ft_hallucinations = sum(
         1

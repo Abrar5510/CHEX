@@ -3,7 +3,7 @@ CHEX - Document Intelligence
 HuggingFace Spaces Gradio Demo — fully self-contained (no relative imports)
 
 Tab 1: Analyze Contract — paste a contract, ask a question, get a structured answer
-Tab 2: Benchmark Demo — side-by-side table showing base model hallucinations vs CHEX
+Tab 2: Benchmark Demo — illustrative (hand-written) comparison, not measured results
 Tab 3: Analyse Bank Statement — paste / upload a bank statement, get a summary + Q&A
 """
 
@@ -1583,7 +1583,7 @@ TOPBAR_HTML = """
   <span class="chex-name">CHEX</span>
   <span class="chex-tag">grounded answers from documents</span>
   <div style="flex:1"></div>
-  <div class="chex-pill"><span class="chex-dot"></span>MI300X &middot; ready</div>
+  <div class="chex-pill"><span class="chex-dot"></span>demo</div>
 </div>
 """
 
@@ -1591,10 +1591,6 @@ FOOTER_HTML = """
 <div class="chex-footer">
   <div class="chex-footer-left">
     <span>chex/v0.4.1</span>
-    <span class="sep">&middot;</span>
-    <span>endpoint: mi300x-east-2</span>
-    <span class="sep">&middot;</span>
-    <span>tokens/s 142.7</span>
   </div>
   <div class="chex-footer-right">&#8617; to analyse &nbsp;&nbsp; &#8984;K shortcuts</div>
 </div>
@@ -1605,12 +1601,7 @@ BENCH_INTRO_HTML = """
   <div class="chex-bench-top">
     <div class="chex-bench-copy">
       <h2>Why grounding matters</h2>
-      <p>We ran the same five questions through a base instruction-tuned model and through CHEX. The base model invented or extrapolated answers in 4 of 5 cases &mdash; confident, plausible, wrong. CHEX returned a verifiable label, a verbatim citation, and refused to answer when the source was silent.</p>
-    </div>
-    <div class="chex-bench-stats">
-      <div class="chex-bench-stat"><div class="v red">4/5</div><div class="k">Base hallucinations</div></div>
-      <div class="chex-bench-stat"><div class="v green">5/5</div><div class="k">CHEX correct</div></div>
-      <div class="chex-bench-stat"><div class="v white">100%</div><div class="k">Cited verbatim</div></div>
+      <p><strong>Illustrative mock-up, not a benchmark.</strong> The rows below are hand-written to show the failure CHEX is designed to avoid; they are not recorded model output and no accuracy has been measured.</p>
     </div>
   </div>
 </div>
