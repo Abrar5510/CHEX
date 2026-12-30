@@ -246,7 +246,11 @@ def main() -> None:
             contract_text = contract_path.read_text(encoding="utf-8")
 
         print(f"  Q: {ex['question'][:60]}...")
-        output = analyzer.analyze(contract_text, ex["question"])
+        try:
+            output = analyzer.analyze(contract_text, ex["question"])
+        except ValueError as error:
+            finetuned_outputs.append({"label": "UNREADABLE", "answer": None, "citation": None, "reasoning": str(error)})
+            continue
         finetuned_outputs.append(
             {
                 "label": output.label.value,

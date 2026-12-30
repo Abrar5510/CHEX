@@ -101,34 +101,38 @@ def run_benchmark(
         print("  (CONTRADICTS_PRIOR examples excluded — use --use_contradicts_prior to include)")
 
     benchmark_results: list[BenchmarkResult] = []
-    predictions: list[Label] = []
+    predictions: list[Label | None] = []
     ground_truths: list[Label] = []
-    model_outputs: list[ModelOutput] = []
+    model_outputs: list[ModelOutput | None] = []
     contracts: list[str] = []
     latencies: list[float] = []
 
     for i, ex in enumerate(examples):
         t0 = time.perf_counter()
-        output = analyzer.analyze(ex.contract_text, ex.question)
+        try:
+            output = analyzer.analyze(ex.contract_text, ex.question)
+        except ValueError:
+            output = None  # Unreadable reply: scored as wrong, never as ABSENT.
         elapsed_ms = (time.perf_counter() - t0) * 1000
 
         citation_present = (
-            output.citation is not None
+            output is not None
+            and output.citation is not None
             and output.citation.strip() != ""
             and output.citation in ex.contract_text
         )
 
         result = BenchmarkResult(
             example_id=ex.contract_id,
-            predicted_label=output.label,
+            predicted_label=output.label if output else None,
             ground_truth_label=ex.label,
-            predicted_answer=output.answer,
+            predicted_answer=output.answer if output else None,
             ground_truth_answer=ex.answer,
             citation_present=citation_present,
             latency_ms=elapsed_ms,
         )
         benchmark_results.append(result)
-        predictions.append(output.label)
+        predictions.append(output.label if output else None)
         ground_truths.append(ex.label)
         model_outputs.append(output)
         contracts.append(ex.contract_text)
@@ -146,6 +150,7 @@ def run_benchmark(
 
     metrics = {
         "total_examples": len(examples),
+        "unreadable_replies": predictions.count(None),
         "overall_accuracy": overall_accuracy,
         "hallucination_rate": hallucination_rate,
         "citation_accuracy": citation_acc,

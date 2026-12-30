@@ -59,7 +59,7 @@ Both talk to an MLX (OpenAI-compatible) server given by `MLX_SERVER_URL`.
 ```bash
 uvicorn serving.api_server:app   # POST /api/contract/analyse, /api/bank/analyse; no authentication
 python demo/app.py               # Gradio UI (pip install -r demo/requirements.txt)
-python -m unittest discover -s demo
+python -m unittest demo/test_demo.py eval/test_scoring.py
 ```
 
 The demo sends the text you give it to that server, and deletes uploaded files after about an hour.

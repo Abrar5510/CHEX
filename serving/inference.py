@@ -3,7 +3,7 @@ ContractAnalyzer — inference wrapper for the CHEX - Document Intelligence fine
 
 Uses HuggingFace pipeline for ROCm compatibility (not vLLM).
 Validates output JSON against ModelOutput schema; retries once with a stricter
-prompt on parse failure; falls back gracefully to ABSENT if both attempts fail.
+prompt on parse failure; raises ValueError if both attempts fail.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from data.schema import Label, LabeledQAExample, ModelOutput
+from data.schema import ModelOutput
 from training.prompt_template import build_chat_messages, format_inference_prompt
 
 
@@ -189,30 +189,21 @@ class ContractAnalyzer:
 
         Returns ModelOutput with the classified label, answer, citation, and reasoning.
         Retries once with a stricter prompt on JSON parse failure.
-        Falls back to ABSENT if both attempts fail.
+        Raises ValueError if both fail: an unreadable reply says nothing about the contract,
+        so it must not be reported as ABSENT.
         """
         contract_text = self._truncate_contract(contract_text)
 
         for attempt in range(2):
             strict = attempt == 1
             prompt = self._build_prompt(contract_text, question, strict=strict)
+            raw = self._pipe(prompt)[0]["generated_text"]
             try:
-                result = self._pipe(prompt)
-                raw = result[0]["generated_text"]
                 return self._parse_output(raw)
-            except Exception as e:
-                if attempt == 0:
-                    print(f"  Parse attempt 1 failed ({e}). Retrying with stricter prompt...")
-                else:
-                    print(f"  Parse attempt 2 failed ({e}). Returning safe fallback.")
+            except ValueError as e:
+                print(f"  Parse attempt {attempt + 1} failed ({e}).")
 
-        return ModelOutput(
-            question=question,
-            label=Label.ABSENT,
-            answer=None,
-            citation=None,
-            reasoning="Model output could not be parsed as valid JSON after two attempts.",
-        )
+        raise ValueError("Model output could not be parsed as valid JSON after two attempts.")
 
     def analyze_batch(self, examples: list[dict]) -> list[ModelOutput]:
         """

@@ -24,7 +24,7 @@ from data.schema import Label, LabeledQAExample, ModelOutput
 # ---------------------------------------------------------------------------
 
 def compute_hallucination_rate(
-    predictions: list[Label],
+    predictions: list[Label | None],
     ground_truths: list[Label],
 ) -> float:
     """
@@ -42,20 +42,20 @@ def compute_hallucination_rate(
 
 
 def compute_per_class_metrics(
-    predictions: list[Label],
+    predictions: list[Label | None],
     ground_truths: list[Label],
 ) -> dict[str, dict[str, float]]:
     """
     Returns {class_name: {"precision": float, "recall": float, "f1": float}}
     for every label class that appears in ground_truths.
     """
-    all_labels = sorted(set(g.value for g in ground_truths) | set(p.value for p in predictions))
+    all_labels = sorted(set(g.value for g in ground_truths) | set(p.value for p in predictions if p))
     results: dict[str, dict[str, float]] = {}
 
     for lbl in all_labels:
-        tp = sum(1 for p, g in zip(predictions, ground_truths) if p.value == lbl and g.value == lbl)
-        fp = sum(1 for p, g in zip(predictions, ground_truths) if p.value == lbl and g.value != lbl)
-        fn = sum(1 for p, g in zip(predictions, ground_truths) if p.value != lbl and g.value == lbl)
+        tp = sum(1 for p, g in zip(predictions, ground_truths) if p == lbl and g == lbl)
+        fp = sum(1 for p, g in zip(predictions, ground_truths) if p == lbl and g != lbl)
+        fn = sum(1 for p, g in zip(predictions, ground_truths) if p != lbl and g == lbl)
 
         precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
         recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
@@ -71,7 +71,7 @@ def compute_per_class_metrics(
 
 
 def compute_citation_accuracy(
-    predictions: list[ModelOutput],
+    predictions: list[ModelOutput | None],
     ground_truths: list[LabeledQAExample],
     contracts: list[str],
 ) -> float:
@@ -82,7 +82,7 @@ def compute_citation_accuracy(
     grounded_pairs = [
         (p, contract)
         for p, g, contract in zip(predictions, ground_truths, contracts)
-        if p.label == Label.GROUNDED
+        if p and p.label == Label.GROUNDED
     ]
     if not grounded_pairs:
         return 0.0
@@ -96,7 +96,7 @@ def compute_citation_accuracy(
 
 
 def compute_overall_accuracy(
-    predictions: list[Label],
+    predictions: list[Label | None],
     ground_truths: list[Label],
 ) -> float:
     if not predictions:
@@ -126,6 +126,7 @@ def format_benchmark_report(results: dict) -> str:
 
     total = results.get("total_examples", 0)
     lines.append(f"  Total examples       : {total}")
+    lines.append(f"  Unreadable replies   : {results.get('unreadable_replies', 0)}")
     lines.append(f"  Overall accuracy     : {results.get('overall_accuracy', 0.0):.3f}")
     lines.append(f"  Hallucination rate   : {results.get('hallucination_rate', 0.0):.3f}")
     lines.append(f"  Citation accuracy    : {results.get('citation_accuracy', 0.0):.3f}")

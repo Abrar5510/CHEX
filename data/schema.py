@@ -72,7 +72,7 @@ class BenchmarkResult(BaseModel):
     """Per-example result recorded during evaluation."""
 
     example_id: str
-    predicted_label: Label
+    predicted_label: Optional[Label]  # None when the reply could not be read
     ground_truth_label: Label
     predicted_answer: Optional[str] = None
     ground_truth_answer: Optional[str] = None

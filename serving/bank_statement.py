@@ -261,11 +261,7 @@ def _parse_summary(raw_text: str) -> BankStatementSummary:
 
 def _parse_qa(raw_text: str, question: str) -> ModelOutput:
     data = _extract_json(raw_text)
-    label_str = data.get("label", "ABSENT").upper()
-    try:
-        label = Label(label_str)
-    except ValueError:
-        label = Label.ABSENT
+    label = Label(str(data.get("label")).upper())
     return ModelOutput(
         question=data.get("question", question),
         label=label,
@@ -362,16 +358,13 @@ class BankStatementAnalyzer:
 
         for attempt in range(2):
             prompt = self._build_prompt(statement_text, SUMMARISE_QUESTION, strict=attempt == 1)
+            raw = self._run_pipeline(prompt)
             try:
-                raw = self._run_pipeline(prompt)
                 return _parse_summary(raw)
-            except Exception as e:
-                if attempt == 0:
-                    print(f"  Summary parse attempt 1 failed ({e}). Retrying...")
-                else:
-                    print(f"  Summary parse attempt 2 failed ({e}). Returning empty summary.")
+            except ValueError as e:
+                print(f"  Summary parse attempt {attempt + 1} failed ({e}).")
 
-        return BankStatementSummary(raw_reasoning="Model output could not be parsed.")
+        raise ValueError("Model output could not be parsed after two attempts.")
 
     def answer_question(self, statement_text: str, question: str) -> ModelOutput:
         """
@@ -382,19 +375,10 @@ class BankStatementAnalyzer:
 
         for attempt in range(2):
             prompt = self._build_prompt(statement_text, question, strict=attempt == 1)
+            raw = self._run_pipeline(prompt)
             try:
-                raw = self._run_pipeline(prompt)
                 return _parse_qa(raw, question)
-            except Exception as e:
-                if attempt == 0:
-                    print(f"  Q&A parse attempt 1 failed ({e}). Retrying...")
-                else:
-                    print(f"  Q&A parse attempt 2 failed ({e}). Returning safe fallback.")
+            except ValueError as e:
+                print(f"  Q&A parse attempt {attempt + 1} failed ({e}).")
 
-        return ModelOutput(
-            question=question,
-            label=Label.ABSENT,
-            answer=None,
-            citation=None,
-            reasoning="Model output could not be parsed after two attempts.",
-        )
+        raise ValueError("Model output could not be parsed after two attempts.")
