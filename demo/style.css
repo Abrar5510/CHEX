@@ -1,0 +1,32 @@
+/* A document and one highlighter. Yellow marks quoted words and the button that asks for them. */
+.gradio-container { width: 100% !important; max-width: 1180px !important; margin: 0 auto !important; }
+.gradio-container h1 { margin: 12px 0 0; font-size: 2.25rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.chex-lead { max-width: 52ch; margin: 8px 0 12px; font-size: 1.125rem; line-height: 1.5; color: var(--body-text-color-subdued); }
+.gradio-container mark { padding: 1px 0; background: #ffe14d; color: #17202b !important; }
+.gradio-container :is(button, a):focus-visible { outline: 3px solid var(--body-text-color); outline-offset: 2px; }
+.gradio-container button:active { transform: translateY(1px); }
+.gradio-container .form, .gradio-container .form > .block { background: none; border: 0; }
+.gradio-container button[role="tab"][aria-selected="true"] { color: var(--body-text-color); font-weight: 650; }
+.gradio-container button[role="tab"][aria-selected="true"]::after { background-color: var(--body-text-color); }
+.chex-columns textarea { overflow-x: auto !important; white-space: pre; font: 0.875rem/1.65 ui-monospace, monospace !important; }
+.chex-document textarea { font-size: 0.9375rem !important; line-height: 1.65 !important; }
+
+.chex-result, .chex-note { font-size: 1rem; line-height: 1.6; }
+.chex-result h3, .chex-note h3 { margin: 0 0 10px; font-size: 1.375rem; font-weight: 650; letter-spacing: -0.015em; }
+.chex-result p { margin: 0 0 14px; max-width: 66ch; }
+.chex-answer { font-size: 1.125rem; }
+.chex-result blockquote { margin: 0 0 16px; padding: 18px 20px; border: 0; border-radius: 6px; background: var(--block-background-fill); white-space: pre-wrap; overflow-wrap: anywhere; }
+.chex-result blockquote.chex-columns { overflow-x: auto; white-space: pre; font: 0.875rem/1.65 ui-monospace, monospace; }
+.chex-why { color: var(--body-text-color-subdued); }
+.chex-warning { font-weight: 650; }
+.chex-message { margin: 0; max-width: 60ch; font-size: 1rem; }
+.chex-note dl { margin: 0; max-width: 56ch; }
+.chex-note dt { font-weight: 650; }
+.chex-note dd { margin: 0 0 12px; color: var(--body-text-color-subdued); }
+.chex-summary dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; margin: 0 0 16px; }
+.chex-summary dl div:last-child { grid-column: 1 / -1; }
+.chex-summary dt { color: var(--body-text-color-subdued); }
+.chex-summary dd { margin: 0; font-size: 1.25rem; font-weight: 650; overflow-wrap: anywhere; }
+.chex-summary h4 { margin: 0 0 4px; font-size: 1rem; font-weight: 650; }
+.chex-summary ul { margin: 0 0 14px; padding-left: 1.2em; list-style: disc; }
+footer { display: none !important; }

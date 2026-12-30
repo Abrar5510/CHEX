@@ -5,8 +5,13 @@ answer is **GROUNDED** in the document, **ABSENT**, or (contracts) **CONTRADICTS
 Built for the AMD Fine-Tuning Hackathon (Track 2), targeting MI300X / ROCm.
 
 **Status: hackathon prototype.** Data, training, evaluation and demo code are here; model weights and benchmark
-results are not. No accuracy numbers have been published. The demo's "Benchmark" tab and the base-model column in
-`eval/compare_baseline.py` are hardcoded examples; the run that produced them is not recorded in this repository.
+results are not. No accuracy numbers have been published. The base-model column in `eval/compare_baseline.py` is
+hardcoded; the run that produced it is not recorded in this repository.
+
+![The demo: a contract, a question, and the quoted words marked in yellow](docs/demo.jpg)
+
+*The answer in this picture was written by hand to show the layout. The marking is real: the demo looks the quote up in
+the document, and says "Not confirmed" when it isn't there.*
 
 ## Output format
 
@@ -54,7 +59,10 @@ Both talk to an MLX (OpenAI-compatible) server given by `MLX_SERVER_URL`.
 ```bash
 uvicorn serving.api_server:app   # POST /api/contract/analyse, /api/bank/analyse; no authentication
 python demo/app.py               # Gradio UI (pip install -r demo/requirements.txt)
+python -m unittest discover -s demo
 ```
+
+The demo sends the text you give it to that server, and deletes uploaded files after about an hour.
 
 `merge_and_convert.py` merges the LoRA adapter and uploads a GGUF. Its conversion step passes `q4_k_m` to
 llama.cpp's HF converter, which does not produce that format; quantize with `llama-quantize` instead.
